@@ -1,53 +1,71 @@
----
-layout: default
----
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정윤도 목차</title>
+<meta name="description" content="정윤도가 만든 수업 사이트와 프로젝트 모음">
+<style>
+  :root {
+    --bg: #fafaf9; --card: #ffffff; --text: #1c1917; --muted: #78716c;
+    --line: #e7e5e4; --accent: #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --card: #262220; --text: #f5f5f4; --muted: #a8a29e;
+      --line: #3a3532; --accent: #60a5fa;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.6;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 16px 72px; }
+  h1 { font-size: 1.75rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 40px; }
+  h2 { font-size: .85rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; margin: 36px 0 12px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  a.item {
+    display: block; padding: 16px 18px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px;
+    color: inherit; text-decoration: none; transition: border-color .15s;
+  }
+  a.item:hover, a.item:focus-visible { border-color: var(--accent); outline: none; }
+  .title { font-weight: 600; }
+  .title::after { content: " ↗"; color: var(--muted); font-weight: 400; }
+  .desc { color: var(--muted); font-size: .92rem; margin-top: 2px; }
+  footer { margin-top: 48px; font-size: .85rem; color: var(--muted); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>정윤도</h1>
+  <p class="sub">수업 사이트와 프로젝트 목차</p>
 
-{% if site.posts.size == 0 %}
-  <h2>No post found</h2>
-{% endif %}
+  <h2>수업</h2>
+  <ul>
+    <li><a class="item" href="/final-exam-study/">
+      <div class="title">기말고사 일곱 계단</div>
+      <div class="desc">단계별로 푸는 기말고사 대비 학습 사이트</div>
+    </a></li>
+    <li><a class="item" href="/literature-video-class/">
+      <div class="title">독서와 작문 · 문학과 영상 탐험</div>
+      <div class="desc">독서와 작문, 문학과 영상 수업의 차시별 학습 사이트</div>
+    </a></li>
+  </ul>
 
-<div class="posts">
-  {% for post in paginator.posts %}
-    <article class="post">
-      <h1>
-        <a href="{{ site.baseurl }}{{ post.url }}">{{ post.excerpt }}</a>
-      </h1>
+  <h2>프로젝트</h2>
+  <ul>
+    <li><a class="item" href="https://github.com/jeongyundo/dummy-students">
+      <div class="title">dummy-students</div>
+      <div class="desc">국어 가상 학생 180명으로 문항·숙제·해설을 시험하는 Claude Code 스킬</div>
+    </a></li>
+  </ul>
 
-      <div clsss="meta">
-        <span class="date">
-          {{ post.date | date: "%Y-%m-%d" }}
-        </span>
-
-        <ul class="tag">
-          {% for tag in post.tags %}
-          <li>
-            <a href="{{ site.url }}{{ site.baseurl }}/tags#{{ tag }}">
-              {{ tag }}
-            </a>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
-  {% endfor %}
-</div>
-
-<div class="pagination">
-  {% if paginator.previous_page %}
-    <span class="prev">
-      <a href="{{ site.baseurl }}{{ paginator.previous_page_path }}" class="prev">
-        &#xE000; Previous
-      </a>
-    </span>
-  {% endif %}
-  {% if paginator.next_page %}
-    <span class="next">
-      <a href="{{ site.baseurl}}{{ paginator.next_page_path }}" class="next">
-        Next &#xE001;
-      </a>
-    </span>
-  {% endif %}
-</div>
+  <footer><a href="https://github.com/jeongyundo">GitHub</a></footer>
+</main>
+</body>
+</html>
